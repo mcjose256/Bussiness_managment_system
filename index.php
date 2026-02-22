@@ -8,6 +8,7 @@
 require_once 'config/config.php';
 require_once 'includes/functions.php'; // <--- THIS WAS MISSING
 require_once 'includes/session.php';
+require_once 'config/database.php';
 
 // If already logged in, redirect to appropriate dashboard
 if (isLoggedIn()) {
@@ -51,7 +52,7 @@ $success = isset($_GET['success']) ? sanitize($_GET['success']) : '';
 <body>
     <div class="login-container">
         <div class="login-header">
-            <h1><?php echo APP_NAME; ?></h1>
+            <h1><h1><?php echo getSetting('business_name', APP_NAME); ?></h1></h1>
             <p>Sales & Profit Monitoring System</p>
         </div>
 
