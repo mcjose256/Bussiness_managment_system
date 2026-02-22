@@ -1,0 +1,23 @@
+[2026-02-22 13:53:21] [warning] [System] Failed login attempt for username: admin
+[2026-02-22 13:53:35] [warning] [System] Failed login attempt for username: admin
+[2026-02-22 13:53:48] [info] [admin] User logged in: admin
+[2026-02-22 14:53:58] [warning] [System] Failed login attempt for username: joetech
+[2026-02-22 14:54:09] [info] [joetech] User logged in: joetech
+[2026-02-22 15:33:39] [info] [joetech] User created: bridget (ID: 3)
+[2026-02-22 15:34:25] [info] [bridget] User logged in: bridget
+[2026-02-22 15:34:58] [info] [joetech] User logged in: Joetech
+[2026-02-22 15:54:44] [info] [joetech] Created new item: laptop Charger
+[2026-02-22 15:55:22] [info] [joetech] Updated Item: laptop Charger
+[2026-02-22 15:57:37] [info] [jose] User logged in: jose
+[2026-02-22 15:58:11] [info] [jose] Sale #1 processed by User #2
+[2026-02-22 15:58:46] [warning] [System] Failed login attempt for username: admin
+[2026-02-22 15:58:56] [warning] [System] Failed login attempt for username: admin
+[2026-02-22 15:59:14] [info] [bridget] User logged in: bridget
+[2026-02-22 16:10:29] [info] [bridget] Expense created: transport from kihumuro
+[2026-02-22 16:20:39] [warning] [System] Failed login attempt for username: Joetech
+[2026-02-22 16:20:49] [info] [joetech] User logged in: Joetech
+[2026-02-22 16:22:21] [warning] [System] Failed login attempt for username: Joetech
+[2026-02-22 16:22:31] [info] [joetech] User logged in: Joetech
+[2026-02-22 16:22:45] [info] [jose] User logged in: jose
+[2026-02-22 16:22:56] [info] [jose] Sale #2 processed by User #2
+[2026-02-22 16:23:13] [info] [joetech] User logged in: Joetech

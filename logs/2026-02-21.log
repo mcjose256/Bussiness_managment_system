@@ -1,0 +1,45 @@
+[2026-02-21 00:08:52] [info] [admin] User logged in: admin
+[2026-02-21 00:26:55] [info] [admin] Product created: stapling machine (ID: 22)
+[2026-02-21 00:44:37] [info] [admin] User logged out: admin
+[2026-02-21 00:48:31] [info] [jose] User logged in: jose
+[2026-02-21 00:49:27] [info] [jose] Sale #10 processed by User #2
+[2026-02-21 00:50:34] [info] [jose] User logged out: jose
+[2026-02-21 00:55:42] [info] [admin] User logged in: admin
+[2026-02-21 01:02:32] [info] [admin] User logged in: admin
+[2026-02-21 01:04:27] [info] [admin] User logged in: admin
+[2026-02-21 01:06:21] [warning] [System] Failed login attempt for username: jose
+[2026-02-21 01:06:29] [info] [jose] User logged in: jose
+[2026-02-21 01:06:58] [info] [jose] Sale #11 processed by User #2
+[2026-02-21 01:12:57] [info] [jose] Sale #12 processed by User #2
+[2026-02-21 01:13:22] [info] [jose] Sale #13 processed by User #2
+[2026-02-21 01:15:09] [info] [jose] Sale #14 processed by User #2
+[2026-02-21 01:24:10] [info] [jose] Sale #15 processed by User #2
+[2026-02-21 01:24:22] [info] [jose] Voided Sale #15 and restored stock.
+[2026-02-21 01:24:58] [info] [admin] User logged in: admin
+[2026-02-21 01:47:16] [info] [admin] Expense created: 100 units of umeme
+[2026-02-21 02:12:20] [info] [admin] Soft-deleted product: A4 Paper Ream (ID: 1)
+[2026-02-21 02:12:24] [info] [admin] Soft-deleted product: Computer Repair - Diagnosis (ID: 11)
+[2026-02-21 02:12:28] [info] [admin] Soft-deleted product: Computer Repair - Hardware (ID: 13)
+[2026-02-21 02:12:32] [info] [admin] Soft-deleted product: Computer Repair - Software (ID: 12)
+[2026-02-21 02:12:41] [info] [admin] Soft-deleted product: Graphic Design - Banner (ID: 8)
+[2026-02-21 02:13:35] [info] [admin] Soft-deleted product: Graphic Design - Flyer (ID: 7)
+[2026-02-21 02:13:39] [info] [admin] Soft-deleted product: Graphic Design - Logo (ID: 6)
+[2026-02-21 02:13:43] [info] [admin] Soft-deleted product: HP Ink Cartridge (ID: 2)
+[2026-02-21 02:13:47] [info] [admin] Soft-deleted product: Mobile App Development - Advanced (ID: 15)
+[2026-02-21 02:13:51] [info] [admin] Soft-deleted product: Mobile App Development - Basic (ID: 14)
+[2026-02-21 02:13:55] [info] [admin] Soft-deleted product: Network Setup (ID: 21)
+[2026-02-21 02:13:58] [info] [admin] Soft-deleted product: Pen Box (12pcs) (ID: 5)
+[2026-02-21 02:14:03] [info] [admin] Soft-deleted product: Software Installation (ID: 19)
+[2026-02-21 02:14:14] [info] [admin] Soft-deleted product: stapling machine (ID: 22)
+[2026-02-21 02:14:19] [info] [admin] Soft-deleted product: USB Flash Drive 32GB (ID: 4)
+[2026-02-21 02:14:22] [info] [admin] Soft-deleted product: Video Editing - Advanced (ID: 10)
+[2026-02-21 02:14:26] [info] [admin] Soft-deleted product: Video Editing - Basic (ID: 9)
+[2026-02-21 02:14:30] [info] [admin] Soft-deleted product: Web Development - Business Website (ID: 17)
+[2026-02-21 02:14:35] [info] [admin] Soft-deleted product: Web Development - E-commerce (ID: 18)
+[2026-02-21 02:14:41] [info] [admin] Soft-deleted product: Web Development - Landing Page (ID: 16)
+[2026-02-21 02:14:49] [info] [admin] Soft-deleted product: Website Design Service (ID: 3)
+[2026-02-21 02:16:45] [info] [admin] Expense deleted: ID 3
+[2026-02-21 02:16:47] [info] [admin] Expense deleted: ID 2
+[2026-02-21 02:16:49] [info] [admin] Expense deleted: ID 1
+[2026-02-21 12:52:32] [info] [admin] User logged in: admin
+[2026-02-21 13:22:20] [info] [admin] FACTORY RESET performed by Admin: System Administrator
