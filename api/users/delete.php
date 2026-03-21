@@ -49,6 +49,10 @@ try {
         jsonResponse(false, null, 'User not found', HTTP_NOT_FOUND);
     }
 
+    if ($user->isProtectedDeveloper()) {
+        jsonResponse(false, null, 'Protected system account cannot be deleted', HTTP_FORBIDDEN);
+    }
+
     $username = $user->username;
 
     // Delete user (soft delete)

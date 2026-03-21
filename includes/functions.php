@@ -59,7 +59,7 @@ function generateRandomString($length = 10) {
  * @return string
  */
 function formatCurrency($amount) {
-    return CURRENCY_SYMBOL . ' ' . number_format($amount, 0);
+    return getCurrencySymbol() . ' ' . number_format($amount, 0);
 }
 
 /**
@@ -190,7 +190,7 @@ function validateRequired($data, $required) {
  * @return bool
  */
 function isLowStock($quantity) {
-    return $quantity <= LOW_STOCK_THRESHOLD;
+    return $quantity <= getLowStockThreshold();
 }
 
 /**
@@ -295,15 +295,74 @@ function deleteFile($filepath) {
  * Fetch a setting from the database. 
  * If not found, fall back to the constant in config.php
  */
+/**
+ * Fetch a setting from the database. 
+ * If the database fails or the table is missing, it returns the default value.
+ */
 function getSetting($key, $default = '') {
-    static $settings = null;
-    if ($settings === null) {
+    try {
+        if (!class_exists('Database')) return $default;
         $database = new Database();
         $db = $database->getConnection();
-        $stmt = $db->query("SELECT setting_key, setting_value FROM settings");
-        $settings = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
+        if (!$db) return $default;
+
+        $stmt = $db->prepare("SELECT setting_value FROM settings WHERE setting_key = ? LIMIT 1");
+        $stmt->execute([$key]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        
+        return ($row && !empty($row['setting_value'])) ? $row['setting_value'] : $default;
+    } catch (Exception $e) {
+        return $default; // Return fallback if table is missing or corrupted
     }
-    return $settings[$key] ?? $default;
+}
+
+/**
+ * Runtime business settings helpers
+ */
+function getBusinessName() {
+    return getSetting('business_name', BUSINESS_NAME);
+}
+
+function getBusinessAddress() {
+    return getSetting('business_address', BUSINESS_ADDRESS);
+}
+
+function getBusinessPhone() {
+    return getSetting('business_phone', BUSINESS_PHONE);
+}
+
+function getCurrencySymbol() {
+    return getSetting('currency_symbol', CURRENCY_SYMBOL);
+}
+
+function getLowStockThreshold() {
+    return (int) getSetting('low_stock_threshold', LOW_STOCK_THRESHOLD);
+}
+
+function getReceiptFooter() {
+    return getSetting('receipt_footer', RECEIPT_FOOTER);
+}
+
+function getReceiptTerms() {
+    return getSetting('receipt_terms', RECEIPT_TERMS);
+}
+
+function getBusinessLogo() {
+    return getSetting('business_logo', '');
+}
+
+/**
+ * Return an <img> tag for the business logo, or empty string if none set.
+ * @param string $class   CSS class(es) to apply
+ * @param string $style   Inline style
+ */
+function businessLogoTag($class = '', $style = 'max-height:48px;width:auto;') {
+    $logo = getBusinessLogo();
+    if (!$logo) return '';
+    // Build absolute URL from BASE_URL
+    $url = rtrim(BASE_URL, '/') . '/' . ltrim($logo, '/');
+    $cls = $class ? ' class="' . htmlspecialchars($class) . '"' : '';
+    return '<img src="' . htmlspecialchars($url) . '" alt="Logo"' . $cls . ' style="' . htmlspecialchars($style) . '">';
 }
 
 ?>

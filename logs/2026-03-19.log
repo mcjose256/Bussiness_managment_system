@@ -1,0 +1,24 @@
+[2026-03-19 13:45:56] [info] [bridget] User logged in: bridget
+[2026-03-19 13:49:39] [warning] [System] Failed login attempt for username: joetech
+[2026-03-19 13:49:47] [info] [joetech] User logged in: joetech
+[2026-03-19 19:27:42] [info] [joetech] User logged in: joetech
+[2026-03-19 19:30:38] [info] [joetech] FACTORY RESET performed by Admin: joetech
+[2026-03-19 19:31:47] [info] [joetech] User logged in: joetech
+[2026-03-19 22:40:04] [info] [joetech] User logged in: joetech
+[2026-03-19 22:40:40] [info] [bridget] User logged in: bridget
+[2026-03-19 22:41:00] [warning] [bridget] User deleted: Okoth (ID: 4)
+[2026-03-19 22:41:10] [warning] [bridget] User deleted: Okoth (ID: 4)
+[2026-03-19 22:41:16] [warning] [bridget] User deleted: Okoth (ID: 4)
+[2026-03-19 22:41:26] [warning] [bridget] User deleted: jose (ID: 2)
+[2026-03-19 22:41:46] [warning] [bridget] User deleted: jose (ID: 2)
+[2026-03-19 23:23:37] [info] [joetech] User logged in: joetech
+[2026-03-19 23:25:00] [info] [bridget] User logged in: bridget
+[2026-03-19 23:25:24] [warning] [System] Failed login attempt for username: joetech
+[2026-03-19 23:25:34] [info] [joetech] User logged in: joetech
+[2026-03-19 23:28:28] [info] [joetech] User created: Alister (ID: 2)
+[2026-03-19 23:28:44] [info] [Alister] User logged in: Alister
+[2026-03-19 23:43:28] [info] [Alister] Created new item: padlock
+[2026-03-19 23:45:25] [info] [Alister] Sale #1 processed by User #2
+[2026-03-19 23:51:14] [info] [Alister] Sale #2 processed by User #2
+[2026-03-19 23:51:19] [warning] [Alister] Voided Sale #2
+[2026-03-19 23:51:38] [info] [Alister] Sale #3 processed by User #2

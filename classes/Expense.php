@@ -257,7 +257,13 @@ class Expense {
 
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
-
+public function getTotalExpenses($start_date, $end_date) {
+    $query = "SELECT IFNULL(SUM(amount), 0) as total FROM expenses 
+              WHERE expense_date BETWEEN :start AND :end";
+    $stmt = $this->conn->prepare($query);
+    $stmt->execute([':start' => $start_date, ':end' => $end_date]);
+    return $stmt->fetchColumn();
+}
     /**
      * Get expenses by category summary
      * @param string $start_date

@@ -42,7 +42,7 @@ try {
             }
         }
 
-        // 2. BARGAINING LOGIC: Use the price sent from POS, NOT the one in the DB
+        // 2. BARGAINING LOGIC: Use the price sent from POS
         $actual_selling_price = floatval($item->selling_price);
         $cost_price = floatval($product->cost_price);
         $qty = intval($item->quantity);
@@ -58,16 +58,28 @@ try {
             'quantity' => $qty,
             'selling_price' => $actual_selling_price,
             'cost_price' => $cost_price,
-            'profit_per_item' => ($actual_selling_price - $cost_price) // Profit per unit
+            'profit_per_item' => ($actual_selling_price - $cost_price)
         ];
     }
 
-    // Initialize sale object
     $sale = new Sale($db);
-    $sale->cashier_id = intval($data->cashier_id);
-    $sale->total_amount = $calculatedTotalAmount; // Use our calculated total to be safe
-    $sale->total_profit = $calculatedTotalProfit; // Profit based on negotiated price
+    $sale->cashier_id = getCurrentUserId();
+    $sale->total_amount = $calculatedTotalAmount;
+    $sale->total_profit = $calculatedTotalProfit;
     $sale->payment_method = sanitize($data->payment_method);
+    $sale->customer_name = !empty($data->customer_name) ? sanitize($data->customer_name) : null;
+    
+    // Only admins can backdate or override sale timestamps.
+    if (!empty($data->sale_date) && isAdmin()) {
+        // Remove the 'T' from "2026-02-25T21:30"
+        $cleanDate = str_replace('T', ' ', $data->sale_date);
+        // Ensure seconds are included if missing
+        if (strlen($cleanDate) <= 16) { $cleanDate .= ':00'; }
+        $sale->sale_date = $cleanDate;
+    } else {
+        $sale->sale_date = date('Y-m-d H:i:s');
+    }
+
     $sale->items = $preparedItems;
 
     // Create sale

@@ -65,13 +65,23 @@ class User {
      * Read all users
      * @return PDOStatement
      */
-    public function read() {
+    public function read($include_developers = false) {
         $query = "SELECT user_id, name, username, role, is_active, created_at
-                FROM " . $this->table_name . "
-                ORDER BY created_at DESC";
+                FROM " . $this->table_name;
+
+        if (!$include_developers && defined('DEVELOPER_USERNAMES') && !empty(DEVELOPER_USERNAMES)) {
+            $placeholders = implode(',', array_fill(0, count(DEVELOPER_USERNAMES), '?'));
+            $query .= " WHERE username NOT IN (" . $placeholders . ")";
+        }
+
+        $query .= " ORDER BY created_at DESC";
 
         $stmt = $this->conn->prepare($query);
-        $stmt->execute();
+        if (!$include_developers && defined('DEVELOPER_USERNAMES') && !empty(DEVELOPER_USERNAMES)) {
+            $stmt->execute(DEVELOPER_USERNAMES);
+        } else {
+            $stmt->execute();
+        }
 
         return $stmt;
     }
@@ -291,9 +301,26 @@ class User {
                 FROM " . $this->table_name;
 
         $stmt = $this->conn->prepare($query);
-        $stmt->execute();
+        $params = [];
+        if (defined('DEVELOPER_USERNAMES') && !empty(DEVELOPER_USERNAMES)) {
+            $placeholders = implode(',', array_fill(0, count(DEVELOPER_USERNAMES), '?'));
+            $query .= " WHERE username NOT IN (" . $placeholders . ")";
+            $stmt = $this->conn->prepare($query);
+            $params = DEVELOPER_USERNAMES;
+        }
+        $stmt->execute($params);
 
         return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    /**
+     * Check if the current loaded user is a protected developer account
+     * @return bool
+     */
+    public function isProtectedDeveloper() {
+        return defined('DEVELOPER_USERNAMES')
+            && !empty($this->username)
+            && in_array($this->username, DEVELOPER_USERNAMES, true);
     }
 }
 ?>

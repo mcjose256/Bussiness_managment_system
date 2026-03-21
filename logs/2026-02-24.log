@@ -1,0 +1,57 @@
+[2026-02-24 10:00:50] [info] [okoth] User logged in: okoth
+[2026-02-24 10:01:15] [info] [okoth] User logged in: okoth
+[2026-02-24 10:01:28] [info] [okoth] Sale #2 processed by User #4
+[2026-02-24 10:03:48] [info] [bridget] User logged in: bridget
+[2026-02-24 10:09:53] [info] [okoth] User logged in: okoth
+[2026-02-24 10:10:58] [info] [okoth] Sale #3 processed by User #4
+[2026-02-24 10:12:02] [info] [bridget] User logged in: bridget
+[2026-02-24 10:21:22] [info] [bridget] User logged in: Bridget
+[2026-02-24 10:24:05] [info] [okoth] User logged in: okoth
+[2026-02-24 10:24:32] [info] [bridget] User logged in: bridget
+[2026-02-24 10:25:05] [info] [joetech] User logged in: joetech
+[2026-02-24 10:25:47] [info] [joetech] FACTORY RESET performed by Admin: Akandwanaho Joseph
+[2026-02-24 10:27:33] [info] [joetech] User created: Sharka (ID: 5)
+[2026-02-24 10:28:34] [info] [bridget] User logged in: BRIDGET
+[2026-02-24 10:28:54] [info] [bridget] Soft-deleted product: BOOKS (ID: 32)
+[2026-02-24 10:28:58] [info] [bridget] Soft-deleted product: Eethenet cable (ID: 34)
+[2026-02-24 10:29:02] [info] [bridget] Soft-deleted product: PENS (ID: 33)
+[2026-02-24 10:31:04] [info] [okoth] User logged in: Okoth
+[2026-02-24 10:34:36] [info] [bridget] Created new item: Envelope
+[2026-02-24 10:38:14] [info] [bridget] Created new item: pens
+[2026-02-24 10:41:03] [info] [bridget] Created new item: transparent files
+[2026-02-24 10:42:25] [info] [bridget] Created new item: manusript book
+[2026-02-24 10:44:26] [info] [bridget] Created new item: smaller text book
+[2026-02-24 10:45:46] [info] [bridget] Created new item: medium text book
+[2026-02-24 10:50:32] [info] [bridget] Created new item: champion book
+[2026-02-24 10:53:57] [info] [bridget] Created new item: crane book
+[2026-02-24 10:55:22] [info] [bridget] Created new item: ruler
+[2026-02-24 10:55:45] [info] [bridget] Soft-deleted product: crane book (ID: 42)
+[2026-02-24 10:56:51] [info] [bridget] Created new item: crane book
+[2026-02-24 10:59:55] [info] [bridget] Created new item: ream
+[2026-02-24 11:02:29] [info] [bridget] Created new item: cutter knife
+[2026-02-24 11:05:17] [info] [bridget] Created new item: enthernet cable
+[2026-02-24 11:06:34] [info] [bridget] Created new item: binding materials
+[2026-02-24 11:06:45] [info] [bridget] Soft-deleted product: enthernet cable (ID: 47)
+[2026-02-24 11:07:41] [info] [bridget] Created new item: ethenet cable
+[2026-02-24 11:08:48] [info] [bridget] Created new item: face masks
+[2026-02-24 12:47:35] [info] [okoth] User logged in: OKOTH
+[2026-02-24 12:48:27] [info] [okoth] Sale #1 processed by User #4
+[2026-02-24 14:31:59] [warning] [System] Failed login attempt for username: briget
+[2026-02-24 14:32:36] [info] [bridget] User logged in: BRIDGET
+[2026-02-24 17:03:54] [info] [okoth] User logged in: OKOTH
+[2026-02-24 17:05:45] [info] [bridget] User logged in: BRIDGET
+[2026-02-24 17:49:01] [info] [okoth] User logged in: okoth
+[2026-02-24 17:49:23] [info] [okoth] Sale #2 processed by User #4
+[2026-02-24 17:49:36] [info] [okoth] Voided Sale #2 and restored stock.
+[2026-02-24 17:49:59] [info] [okoth] Sale #3 processed by User #4
+[2026-02-24 17:50:20] [info] [bridget] User logged in: bridget
+[2026-02-24 17:54:44] [info] [okoth] User logged in: okoth
+[2026-02-24 17:55:12] [info] [bridget] User logged in: bridget
+[2026-02-24 17:56:50] [info] [bridget] Created new item: printing
+[2026-02-24 17:57:11] [info] [okoth] User logged in: okoth
+[2026-02-24 17:57:38] [info] [okoth] Sale #4 processed by User #4
+[2026-02-24 17:57:52] [info] [bridget] User logged in: bridget
+[2026-02-24 18:01:33] [info] [bridget] Expense created: lunch
+[2026-02-24 18:01:55] [info] [bridget] Expense created: transport
+[2026-02-24 18:02:17] [info] [bridget] Expense created: debt
+[2026-02-24 18:02:49] [info] [bridget] Expense created: electricty

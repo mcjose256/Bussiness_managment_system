@@ -34,6 +34,24 @@ function isCashier() {
 }
 
 /**
+ * Check if current user has developer privileges
+ * @return bool
+ */
+function isDeveloper() {
+    $username = $_SESSION['username'] ?? null;
+    return $username !== null && in_array($username, DEVELOPER_USERNAMES, true);
+}
+
+/**
+ * Check if a username belongs to the protected developer list
+ * @param string|null $username
+ * @return bool
+ */
+function isDeveloperUsername($username) {
+    return $username !== null && in_array($username, DEVELOPER_USERNAMES, true);
+}
+
+/**
  * Get current user ID
  * @return int|null
  */
@@ -79,10 +97,22 @@ function requireAdmin() {
 }
 
 /**
+ * Require developer privileges
+ */
+function requireDeveloper() {
+    requireAdmin();
+    if (!isDeveloper()) {
+        header('Location: ' . BASE_URL . 'admin/dashboard.php?error=Developer access required');
+        exit();
+    }
+}
+
+/**
  * Set session data after successful login
  * @param array $user
  */
 function setUserSession($user) {
+    regenerateSession();
     $_SESSION['user_id'] = $user['user_id'];
     $_SESSION['username'] = $user['username'];
     $_SESSION['name'] = $user['name'];

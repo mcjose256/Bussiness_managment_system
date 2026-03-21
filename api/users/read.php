@@ -31,7 +31,7 @@ try {
     $user = new User($db);
 
     // Get all users
-    $stmt = $user->read();
+    $stmt = $user->read(isDeveloper());
 
     $users = [];
     while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {

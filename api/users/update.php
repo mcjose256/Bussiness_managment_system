@@ -45,11 +45,18 @@ try {
         jsonResponse(false, null, 'User not found', HTTP_NOT_FOUND);
     }
 
+    if ($user->isProtectedDeveloper() && !isDeveloper()) {
+        jsonResponse(false, null, 'Protected system account cannot be modified', HTTP_FORBIDDEN);
+    }
+
     // Update properties if provided
     if (isset($data->name)) {
         $user->name = sanitize($data->name);
     }
     if (isset($data->username)) {
+        if (isDeveloperUsername($data->username) && !isDeveloper()) {
+            jsonResponse(false, null, 'That username is reserved', HTTP_FORBIDDEN);
+        }
         // Check if new username already exists (excluding current user)
         if ($user->usernameExists($data->username, $user->user_id)) {
             jsonResponse(false, null, 'Username already exists', HTTP_BAD_REQUEST);

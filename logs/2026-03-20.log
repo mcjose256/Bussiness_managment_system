@@ -1,0 +1,35 @@
+[2026-03-20 00:10:08] [info] [Alister] User logged in: Alister
+[2026-03-20 01:10:37] [info] [Alister] User logged in: Alister
+[2026-03-20 10:00:22] [info] [Alister] User logged in: Alister
+[2026-03-20 11:47:28] [info] [Alister] User logged in: Alister
+[2026-03-20 12:06:19] [info] [Alister] User logged in: Alister
+[2026-03-20 12:34:30] [info] [Alister] Sale #4 processed by User #2
+[2026-03-20 12:37:51] [warning] [Alister] Voided Sale #4
+[2026-03-20 13:12:08] [info] [Alister] User logged in: Alister
+[2026-03-20 14:08:00] [info] [Alister] User logged in: Alister
+[2026-03-20 14:10:59] [info] [Alister] User logged in: Alister
+[2026-03-20 14:27:19] [info] [Alister] User logged in: Alister
+[2026-03-20 18:07:28] [info] [Alister] User logged in: Alister
+[2026-03-20 18:25:11] [info] [Alister] Business logo updated
+[2026-03-20 18:27:30] [info] [Alister] Business logo updated
+[2026-03-20 18:31:01] [info] [Alister] User logged in: Alister
+[2026-03-20 18:33:29] [info] [Alister] Expense created: electricity
+[2026-03-20 18:35:42] [info] [Alister] Sale #5 processed by User #2
+[2026-03-20 18:42:03] [info] [Alister] Business logo updated
+[2026-03-20 18:57:49] [info] [Alister] User logged in: Alister
+[2026-03-20 19:11:40] [info] [Alister] Sale #6 processed by User #2
+[2026-03-20 19:19:36] [info] [joetech] User logged in: joetech
+[2026-03-20 19:55:48] [info] [Alister] User logged in: Alister
+[2026-03-20 20:08:24] [info] [Alister] User logged in: Alister
+[2026-03-20 20:10:26] [info] [Alister] User logged in: Alister
+[2026-03-20 20:11:07] [info] [Alister] User created: jose (ID: 3)
+[2026-03-20 20:11:26] [info] [jose] User logged in: jose
+[2026-03-20 20:12:30] [info] [jose] Sale #7 processed by User #3
+[2026-03-20 20:17:57] [info] [Alister] User logged in: Alister
+[2026-03-20 20:24:34] [warning] [Alister] User deleted: jose (ID: 3)
+[2026-03-20 20:25:00] [info] [Alister] User updated: jose (ID: 3)
+[2026-03-20 20:25:24] [warning] [Alister] User deleted: jose (ID: 3)
+[2026-03-20 20:25:56] [warning] [System] Failed login attempt for username: jose
+[2026-03-20 20:26:16] [info] [Alister] User logged in: alister
+[2026-03-20 20:26:29] [info] [Alister] User updated: jose (ID: 3)
+[2026-03-20 20:26:42] [info] [jose] User logged in: jose

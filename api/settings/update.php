@@ -18,6 +18,29 @@ try {
 
     if (!$data) { jsonResponse(false, null, 'No data provided', 400); }
 
+    $allowed_keys = [
+        'business_name',
+        'business_phone',
+        'business_address',
+        'currency_symbol',
+        'low_stock_threshold',
+        'receipt_footer',
+        'receipt_terms',
+        'business_logo',
+        'theme'
+    ];
+
+    $filtered_data = [];
+    foreach ($data as $key => $value) {
+        if (in_array($key, $allowed_keys, true)) {
+            $filtered_data[$key] = is_string($value) ? trim($value) : $value;
+        }
+    }
+
+    if (empty($filtered_data)) {
+        jsonResponse(false, null, 'No valid settings provided', 400);
+    }
+
     $db->beginTransaction();
 
     // FIXED QUERY: Using unique placeholder names
@@ -27,12 +50,15 @@ try {
     
     $stmt = $db->prepare($query);
 
-    foreach ($data as $key => $value) {
-        $clean_value = sanitize($value);
+    foreach ($filtered_data as $key => $value) {
+        $clean_value = (string) $value;
+        if ($key === 'low_stock_threshold') {
+            $clean_value = (string) max(0, (int) $value);
+        }
         
         // Provide values for all THREE placeholders used in the query above
         $stmt->execute([
-            ':key' => sanitize($key),
+            ':key' => $key,
             ':value' => $clean_value,
             ':value_update' => $clean_value
         ]);

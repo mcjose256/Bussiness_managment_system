@@ -1,0 +1,25 @@
+[2026-02-25 11:14:38] [info] [okoth] User logged in: okoth
+[2026-02-25 11:15:06] [info] [okoth] Sale #5 processed by User #4
+[2026-02-25 11:15:33] [info] [bridget] User logged in: bridget
+[2026-02-25 19:40:38] [info] [bridget] User logged in: bridget
+[2026-02-25 19:41:58] [warning] [System] Failed login attempt for username: joetech
+[2026-02-25 19:42:51] [info] [joetech] User logged in: joetech
+[2026-02-25 19:43:40] [info] [joetech] FACTORY RESET performed by Admin: Akandwanaho Joseph
+[2026-02-25 19:48:55] [info] [bridget] User logged in: bridget
+[2026-02-25 20:01:07] [info] [joetech] User logged in: joetech
+[2026-02-25 20:01:26] [info] [joetech] FACTORY RESET performed by Admin: joetech
+[2026-02-25 20:18:53] [info] [joetech] Soft-deleted product: charger (ID: 31)
+[2026-02-25 20:18:57] [info] [joetech] Soft-deleted product: laptop Charger (ID: 30)
+[2026-02-25 20:24:16] [info] [joetech] FACTORY RESET performed by Admin: joetech
+[2026-02-25 20:25:17] [info] [joetech] User logged in: joetech
+[2026-02-25 21:01:30] [warning] [System] Failed login attempt for username: bridget
+[2026-02-25 21:01:39] [info] [bridget] User logged in: bridget
+[2026-02-25 21:23:00] [info] [jose] User logged in: jose
+[2026-02-25 21:23:40] [info] [bridget] User logged in: bridget
+[2026-02-25 21:26:13] [info] [bridget] Created new item: BOOKS
+[2026-02-25 21:30:04] [info] [jose] User logged in: jose
+[2026-02-25 21:30:22] [info] [joetech] User logged in: joetech
+[2026-02-25 21:40:49] [info] [joetech] Sale #1 processed by User #1
+[2026-02-25 21:42:36] [info] [joetech] Sale #2 processed by User #1
+[2026-02-25 22:11:48] [info] [joetech] Sale #3 processed by User #1
+[2026-02-25 22:37:09] [info] [joetech] User logged in: joetech

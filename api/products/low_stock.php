@@ -30,7 +30,7 @@ try {
     }
 
     // Get threshold parameter (default from config)
-    $threshold = isset($_GET['threshold']) ? (int)$_GET['threshold'] : LOW_STOCK_THRESHOLD;
+    $threshold = isset($_GET['threshold']) ? (int) $_GET['threshold'] : getLowStockThreshold();
 
     // Initialize product object
     $product = new Product($db);

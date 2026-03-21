@@ -52,6 +52,10 @@ try {
         jsonResponse(false, null, 'Username already exists', HTTP_BAD_REQUEST);
     }
 
+    if (isDeveloperUsername($data->username ?? null) && !isDeveloper()) {
+        jsonResponse(false, null, 'That username is reserved', HTTP_FORBIDDEN);
+    }
+
     // Set user properties
     $user->name = sanitize($data->name);
     $user->username = sanitize($data->username);

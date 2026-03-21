@@ -1,7 +1,7 @@
 <?php
 /**
  * Factory Reset API - Joetech Business
- * Wipes all transaction data but keeps Products and Users
+ * Wipes client data while preserving hidden developer access
  */
 header("Access-Control-Allow-Origin: *");
 header("Content-Type: application/json; charset=UTF-8");
@@ -11,42 +11,66 @@ require_once '../../config/database.php';
 require_once '../../includes/functions.php';
 require_once '../../includes/session.php';
 
-// ONLY the System Administrator should be able to do this!
-requireAdmin();
+// Only the developer account should be able to do this.
+requireDeveloper();
 
 try {
     $database = new Database();
     $db = $database->getConnection();
-
-    // 1. Disable checks so we can wipe everything without errors
+    $db->beginTransaction();
     $db->exec("SET FOREIGN_KEY_CHECKS = 0");
 
-    // 2. Clear Sales Items first (The child table)
-    $db->exec("DELETE FROM sale_items");
-    $db->exec("ALTER TABLE sale_items AUTO_INCREMENT = 1");
+    $tablesToWipe = [
+        'service_payments',
+        'service_orders',
+        'sale_items',
+        'sales',
+        'stock_movements',
+        'expenses',
+        'products',
+        'settings'
+    ];
 
-    // 3. Clear Sales (The parent table)
-    $db->exec("DELETE FROM sales");
-    $db->exec("ALTER TABLE sales AUTO_INCREMENT = 1");
+    foreach ($tablesToWipe as $table) {
+        $db->exec("DELETE FROM {$table}");
+    }
 
-    // 4. Clear Stock History (Keep the products, but wipe the movements)
-    $db->exec("DELETE FROM stock_movements");
-    $db->exec("ALTER TABLE stock_movements AUTO_INCREMENT = 1");
+    if (empty(DEVELOPER_USERNAMES)) {
+        throw new Exception('No protected developer account configured.');
+    }
 
-    // 5. Clear Expenses
-    $db->exec("DELETE FROM expenses");
-    $db->exec("ALTER TABLE expenses AUTO_INCREMENT = 1");
-    
-    // Optional: Reset product stock to 0 if you want a TOTAL clean slate
-    // $db->exec("UPDATE products SET stock_quantity = 0");
+    $placeholders = implode(',', array_fill(0, count(DEVELOPER_USERNAMES), '?'));
+    $stmt = $db->prepare("DELETE FROM users WHERE username NOT IN ({$placeholders})");
+    $stmt->execute(DEVELOPER_USERNAMES);
 
-    // 6. Re-enable checks
+    $tablesToReset = [
+        'service_payments',
+        'service_orders',
+        'sale_items',
+        'sales',
+        'stock_movements',
+        'expenses',
+        'products',
+        'users'
+    ];
+
+    foreach ($tablesToReset as $table) {
+        $db->exec("ALTER TABLE {$table} AUTO_INCREMENT = 1");
+    }
+
     $db->exec("SET FOREIGN_KEY_CHECKS = 1");
+    $db->commit();
 
-    logActivity("FACTORY RESET performed by Admin: " . $_SESSION['name']);
+    logActivity("DEVELOPER FACTORY RESET performed by: " . $_SESSION['username']);
 
-    jsonResponse(true, null, 'All transactional data has been wiped successfully.');
+    jsonResponse(true, null, 'System prepared for a new client. Client data, products, settings, and non-developer users were permanently deleted.');
 
 } catch (Exception $e) {
+    if (isset($db) && $db->inTransaction()) {
+        $db->rollBack();
+    }
+    if (isset($db)) {
+        $db->exec("SET FOREIGN_KEY_CHECKS = 1");
+    }
     jsonResponse(false, null, 'Reset Failed: ' . $e->getMessage(), 500);
 }

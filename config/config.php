@@ -4,9 +4,10 @@
  * Joetech Business - Sales and Profit Monitoring System
  */
 
-// Error Reporting (set to 0 in production)
+// Error Reporting (set APP_ENV=production on client deployments)
+define('APP_ENV', getenv('APP_ENV') ?: 'development');
 error_reporting(E_ALL);
-ini_set('display_errors', 1);
+ini_set('display_errors', APP_ENV === 'production' ? '0' : '1');
 
 // Timezone
 date_default_timezone_set('Africa/Kampala');
@@ -28,6 +29,7 @@ session_set_cookie_params(SESSION_TIMEOUT);
 // Security
 define('HASH_ALGORITHM', PASSWORD_BCRYPT);
 define('HASH_COST', 10);
+define('DEVELOPER_USERNAMES', ['joetech']);
 
 // Pagination
 define('RECORDS_PER_PAGE', 20);

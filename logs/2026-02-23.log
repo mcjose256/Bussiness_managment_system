@@ -1,0 +1,21 @@
+[2026-02-23 08:59:37] [info] [bridget] User logged in: bridget
+[2026-02-23 09:00:46] [info] [joetech] User logged in: joetech
+[2026-02-23 09:02:10] [info] [joetech] FACTORY RESET performed by Admin: Akandwanaho Joseph
+[2026-02-23 09:06:06] [info] [joetech] User created: okoth (ID: 4)
+[2026-02-23 09:06:40] [info] [bridget] User logged in: bridget
+[2026-02-23 09:06:56] [info] [bridget] Soft-deleted product: charger (ID: 31)
+[2026-02-23 09:07:00] [info] [bridget] Soft-deleted product: laptop Charger (ID: 30)
+[2026-02-23 09:08:17] [info] [bridget] User logged in: bridget
+[2026-02-23 09:11:21] [info] [bridget] FACTORY RESET performed by Admin: Natukunda Bridget
+[2026-02-23 09:14:12] [info] [bridget] Created new item: BOOKS
+[2026-02-23 09:14:55] [info] [bridget] Created new item: PENS
+[2026-02-23 09:15:43] [info] [bridget] Created new item: Eethenet cable
+[2026-02-23 09:30:33] [info] [okoth] User logged in: okoth
+[2026-02-23 09:31:02] [info] [okoth] User logged in: okoth
+[2026-02-23 09:31:36] [info] [okoth] Sale #1 processed by User #4
+[2026-02-23 09:32:12] [info] [bridget] User logged in: bridget
+[2026-02-23 09:35:19] [info] [bridget] Expense created: electricty
+[2026-02-23 09:38:31] [warning] [System] Failed login attempt for username: okoth
+[2026-02-23 09:38:39] [info] [okoth] User logged in: okoth
+[2026-02-23 10:40:31] [warning] [System] Failed login attempt for username: OKTH
+[2026-02-23 10:40:53] [info] [okoth] User logged in: OKOTH

@@ -19,13 +19,13 @@ try {
     // If the database table is empty, use the constants from config.php as defaults
     if (empty($settings)) {
         $settings = [
-            'business_name' => BUSINESS_NAME,
-            'business_address' => BUSINESS_ADDRESS,
-            'business_phone' => BUSINESS_PHONE,
-            'currency_symbol' => CURRENCY_SYMBOL,
-            'low_stock_threshold' => LOW_STOCK_THRESHOLD,
-            'receipt_footer' => RECEIPT_FOOTER,
-            'receipt_terms' => RECEIPT_TERMS
+            'business_name' => getBusinessName(),
+            'business_address' => getBusinessAddress(),
+            'business_phone' => getBusinessPhone(),
+            'currency_symbol' => getCurrencySymbol(),
+            'low_stock_threshold' => getLowStockThreshold(),
+            'receipt_footer' => getReceiptFooter(),
+            'receipt_terms' => getReceiptTerms()
         ];
     }
 

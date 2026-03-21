@@ -58,6 +58,10 @@ try {
         jsonResponse(false, null, 'User not found', HTTP_NOT_FOUND);
     }
 
+    if ($user->isProtectedDeveloper() && !isDeveloper()) {
+        jsonResponse(false, null, 'Protected system account cannot be modified', HTTP_FORBIDDEN);
+    }
+
     // Change password
     if ($user->changePassword($new_password)) {
         logActivity("Password changed for user ID: " . $user_id, 'info');
